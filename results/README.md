@@ -5,7 +5,7 @@ trained in notebook sessions v1 and v2; sessions v3–v6 only recomputed
 statistics from the stored predictions. The software stack of each session is
 in `environment/environment_history.json` (the v6 session ran on the same
 stack as v5, so it updated that record's `last_seen` instead of adding one).
-Every file here was written by the notebook (v6 for the first-version files, v7 and v8 for the revision).
+Every file here was written by the notebook (v6 for the first-version files, v7 and v8 for the revision, v9 for the final version).
 
 | File | Content |
 |---|---|
@@ -69,7 +69,7 @@ Files:
 - `v8_protocol.json`: written by that interrupted A100 session before any v8 run was trained. It fixes the two graph ablations, the four questions of the ablation chain (ST-GCN, fixed graph, static graph, 2s-AGCN), the statistic and the tests that the paper reports. Its `runs` entry describes the run layout of the A100 session (tags `*_v8`, one GPU type for all six seeds); the runs reported in the paper were then trained in the pinned environment of `replication_env.json` instead, with the tags listed above, and the questions, statistic and tests were unchanged. `v8_env.json` is the software stack of the A100 session.
 - `v8_progress.json`: one row per v8 training run, in the order trained (both sessions).
 - `review_v8.json`: completeness flags and the main results of Stage 9i.
-- `tables/graph_ablation_cells.csv`, `graph_ablation_means.csv`, `graph_ablation_seed_level.csv`: the graph ablations (Table 11 of the paper).
+- `tables/graph_ablation_cells.csv`, `graph_ablation_means.csv`, `graph_ablation_seed_level.csv`: the graph ablations (Table 13 of the paper).
 - `tables/v8_seed_level.csv`: the comparison of the variants with six seeds, in the pinned environment and with the original runs of seeds 0-2.
 - `tables/pinned_vs_original.csv`: each retrained run of seeds 0-2 against its original.
 - `tables/v8_checkpoints_seed_level.csv`: matched training steps and the best-validation-accuracy checkpoint, six seeds in the pinned environment; the ablation chain at the best-accuracy checkpoint.
@@ -77,7 +77,19 @@ Files:
 
 The tables written by Stage 9h (`replication_*.csv`, `estimator_ladder_*.csv`, `ntu_subject_dependence.csv`) now include seed 5.
 
+## Added after acceptance (v9 notebook, release v1.0.0)
+
+Stages 9j and 9k train nothing: they recompute statistics from the stored
+predictions with the same software stack (Python 3.13, PyTorch 2.14.1+cu130,
+NumPy 2.4.6); the session ran on a Colab runtime with an NVIDIA L4, which these
+stages do not use. No earlier file was changed by this session.
+
+- `review_copula.json`: Stage 9j. Per-dataset within-subject dependence of the copula null (`rho`, with the equivalent additive `tau`, 95% subject-bootstrap intervals from 2,000 resamples and the share of resamples at zero), the pooled excess under the copula null at the estimate and at the upper bound, per-cell separability, the size of the complete procedure under five dependence structures (400 replicates each) and the pooled power.
+- `tables/copula_dependence.csv`, `copula_clip_bias.csv` (bias of the clipped additive null of the earlier version), `copula_pooled.csv` (Table 5 of the paper, including the grid of fixed rho), `copula_separability.csv` (240 cells), `copula_size.csv`, `copula_power.csv`.
+- `review_v9k.json`: Stage 9k. Calibration-set size (`tables/calibration_size.csv`, Table 18), the per-class null with subject dependence (`tables/per_class_copula.csv`), the single-cell power against three shapes of miscalibration (`tables/power_shapes.csv`) and every estimator under the copula null (`tables/copula_estimators.csv`, Table 7).
+- `predictions_small_stgcn.npz` and `predictions_small_stgcn_README.txt`: the logits of the 240 small-dataset ST-GCN cells, their validation sets and the label and subject of every clip, so that the statistics of RQ1, RQ3 and RQ4 can be recomputed without training.
+
 The run's stage markers (`.done_*`) and Stage 10's `paper/` folder are not
-included; `src/make_numbers.py`, `src/make_figures.py` and
-`src/make_revision.py` regenerate every number, table and figure of the paper
-from this folder.
+included; `src/make_numbers.py`, `src/make_figures.py`,
+`src/make_revision.py` and `src/make_v9.py` regenerate every number, table and
+figure of the paper from this folder.
