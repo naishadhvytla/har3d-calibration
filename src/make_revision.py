@@ -322,7 +322,11 @@ Holm-corrected within each block. Cross-fitted: for each test subject, the
 scaling is fitted on the validation subjects and the other test subjects (five
 subjects in all) and applied to the held-out subject. Fitted on test: fitted
 on the test set it is evaluated on, an optimistic upper bound for the method
-family and not a usable procedure. Excess: mean excess adaptive ECE over the
+family and not a usable procedure. The subject values are not fully
+independent (the models that predict a subject were trained on other
+evaluated subjects, and the cross-fitted calibration sets overlap), so the
+intervals and $p$-values are approximate, and for the cross-fitted and
+test-fitted blocks descriptive. Excess: mean excess adaptive ECE over the
 method's own floor (uncalibrated: """ + f"{raw['excess']:.3f}" + r"""); $k$: test sets in which it is lower than
 for the uncalibrated model. Uncalibrated Brier score """ + f"{raw['brier']:.3f}" + r""", NLL """ + f"{raw['nll']:.3f}" + r""".}
 \label{tab:methods_subject}
