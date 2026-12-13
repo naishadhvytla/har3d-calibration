@@ -18,7 +18,7 @@ authors:
   - family-names: Chakraborty
     given-names: Avishek
     affiliation: "Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-13"
 repository-code: "https://github.com/naishadhvytla/har3d-calibration"
 license: MIT

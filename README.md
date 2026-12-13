@@ -15,7 +15,7 @@ CTR-GCN) on one shared trunk with seeds as the units and a pre-specified
 replication, locates the source of the 2s-AGCN gap with graph ablations, and compares calibration methods on binning-free proper scores
 and against each method's own floor.
 
-Release `v1.0.0` is the version that corresponds to the published article
+Release `v1.0.1` is the version that corresponds to the published article
 (IEEE Access, manuscript Access-2026-61842). Its final revision added a
 subject-dependent null with exactly calibrated marginals (a Gaussian copula),
 the estimation of the within-subject dependence with subject-bootstrap
