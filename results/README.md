@@ -77,7 +77,7 @@ Files:
 
 The tables written by Stage 9h (`replication_*.csv`, `estimator_ladder_*.csv`, `ntu_subject_dependence.csv`) now include seed 5.
 
-## Added after acceptance (v9 notebook, release v1.0.0)
+## Added after acceptance (v9 notebook, release v1.0.1)
 
 Stages 9j and 9k train nothing: they recompute statistics from the stored
 predictions with the same software stack (Python 3.13, PyTorch 2.14.1+cu130,
