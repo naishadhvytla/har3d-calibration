@@ -1,0 +1,11 @@
+method,calibration_set,mean_calibration_clips,n_subjects,brier_reduction,subjects_brier_improved,brier_improved_per_dataset,nll_reduction,subjects_nll_improved,top1_change
+temperature,validation subjects,60.7,27,-0.00124,14,5/9 6/9 3/9,-0.07302,11,0.00000
+temperature,1 other test subject,35.9,27,-0.00754,4,2/9 2/9 0/9,-0.10443,5,0.00000
+temperature,2 other test subjects,71.7,27,-0.00122,10,4/9 4/9 2/9,-0.01494,15,0.00000
+temperature,3 other test subjects,107.6,27,0.00042,15,6/9 4/9 5/9,-0.00600,18,0.00000
+temperature,validation + all other test subjects,178.7,27,0.00228,20,6/9 8/9 6/9,-0.00147,20,0.00000
+vector,validation subjects,60.7,27,-0.00150,14,5/9 4/9 5/9,-0.00870,15,-0.00137
+vector,1 other test subject,35.9,27,-0.00999,7,1/9 2/9 4/9,-0.03157,9,-0.01009
+vector,2 other test subjects,71.7,27,0.00729,19,4/9 8/9 7/9,0.02639,19,0.00196
+vector,3 other test subjects,107.6,27,0.01496,22,6/9 8/9 8/9,0.05019,24,0.00792
+vector,validation + all other test subjects,178.7,27,0.02181,25,7/9 9/9 9/9,0.06790,26,0.01272

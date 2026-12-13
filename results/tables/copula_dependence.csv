@@ -1,0 +1,4 @@
+dataset,n_cells,n_subjects,dispersion_ratio,tau,tau_lo95,tau_hi95,tau_stage9d,rho,rho_lo95,rho_hi95,bootstrap_share_rho_zero
+action3d,80,10,3.634,0.0867,0.0264,0.1060,0.0866,0.1051,0.0105,0.1435,0.006
+daily,80,10,0.918,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.989
+utkinect,80,10,1.374,0.0503,0.0000,0.0534,0.0505,0.0492,0.0000,0.0542,0.305

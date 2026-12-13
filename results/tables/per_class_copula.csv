@@ -1,0 +1,10 @@
+dataset,null,rho,n_classes,classes_p_below_0.05,classes_holm_below_0.05,mean_floor,mean_null_sd
+action3d,independent subjects (clip-coupled),0.0000,20,4,0,0.09760,0.02206
+action3d,estimated rho,0.1051,20,4,0,0.10168,0.02494
+action3d,upper 95% bound of rho,0.1435,20,4,0,0.10312,0.02601
+daily,independent subjects (clip-coupled),0.0000,16,4,2,0.11290,0.02654
+daily,estimated rho,0.0000,16,4,2,0.11290,0.02654
+daily,upper 95% bound of rho,0.0000,16,4,2,0.11290,0.02654
+utkinect,independent subjects (clip-coupled),0.0000,10,1,1,0.10351,0.02586
+utkinect,estimated rho,0.0492,10,1,1,0.10473,0.02665
+utkinect,upper 95% bound of rho,0.0542,10,1,1,0.10485,0.02674

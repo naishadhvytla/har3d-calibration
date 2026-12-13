@@ -1,0 +1,10 @@
+dataset,family,n_cells,median_mde,q25_mde,q75_mde,cells_never_80
+action3d,logit shift (paper),20,0.1123,0.1057,0.1191,0
+action3d,temperature-like,20,0.0973,0.0885,0.1019,0
+action3d,shift above confidence 0.8,20,0.0666,0.0623,0.0701,0
+daily,logit shift (paper),20,0.1555,0.1452,0.1600,0
+daily,temperature-like,20,0.1237,0.1175,0.1286,2
+daily,shift above confidence 0.8,20,0.0822,0.0764,0.0862,0
+utkinect,logit shift (paper),20,0.1727,0.1661,0.1941,0
+utkinect,temperature-like,20,0.1309,0.1261,0.1407,2
+utkinect,shift above confidence 0.8,20,0.1010,0.0968,0.1070,0
