@@ -604,6 +604,36 @@ try:
 except ImportError:
     print("  (torch not installed -- backbone tests skipped)")
 
+print("\n[v9] subject-dependent null with calibrated marginals (copula)")
+import har3d_copula as CP
+_rng = np.random.default_rng(3)
+_c = _rng.uniform(0.02, 0.995, 120); _sj = np.repeat(np.arange(6), 20)
+_U = CP.copula_uniforms(_rng, 40000, 120, _sj, 0.4)
+check("copula null: every prediction is correct with probability = its confidence",
+      np.abs((_U < _c).mean(0) - _c).max() < 0.012)
+_K = (_U < _c).astype(float)
+_Rg = np.stack([(_K[:, _sj == g] - _c[_sj == g]).sum(1) for g in range(6)], 1)
+_m = CP.subject_moments(_c, _sj, [0.0, 0.4])
+check("copula null: subject second moments match their quadrature values",
+      np.allclose((_Rg ** 2).mean(0), _m["Q"][:, 1], rtol=0.06)
+      and np.allclose(_m["Q"][:, 0], [(_c * (1 - _c))[_sj == g].sum() for g in range(6)]))
+check("copula null: rho = 0 gives independent draws (no subject over-dispersion)",
+      np.allclose(CP.subject_moments(_c, _sj, [0.0])["Q"][:, 0],
+                  np.bincount(_sj, _c * (1 - _c))))
+_d = _rng.normal(0, 0.1, 400000)
+check("clip_bias equals the Monte-Carlo bias of the clipped additive null",
+      all(abs((np.clip(cc + _d, 0, 1).mean() - cc) - CP.clip_bias(np.array([cc]), 0.1)[0]) < 2e-3
+          for cc in (0.01, 0.3, 0.97)))
+_g = np.linspace(0, 0.6, 61)
+_e0 = [CP.estimate_dependence([CP.cell_stats(_c, _rng.random(120) < _c, _sj, _g)], _g)["rho"] for _ in range(60)]
+check("moment estimator of rho is near 0 for independent labels", np.median(_e0) < 0.02)
+_U1 = CP.copula_uniforms(_rng, 80, 120, _sj, 0.3)
+_e1 = [CP.estimate_dependence([CP.cell_stats(_c, _U1[i] < _c, _sj, _g)], _g)["rho"] for i in range(80)]
+check("moment estimator of rho recovers a strong dependence", 0.15 < np.mean(_e1) < 0.45)
+_st = [CP.cell_stats(_c, _U1[0] < _c, _sj, _g)]
+_rb, _tb = CP.bootstrap_dependence(_st, np.arange(6), _g, B=50, seed=0)
+check("subject bootstrap returns rho and tau draws", _rb.shape == (50,) and np.all(_rb >= 0) and np.all(_tb >= 0))
+
 print("\n" + "=" * 70)
 print(f"  {PASS} passed, {FAIL} failed")
 print("=" * 70)

@@ -78,8 +78,9 @@ $p<0.05$ before and after Holm correction over the 240 cells. Pooled excess:
 mean over the 12 test sets of the within-test-set mean excess; $k$: test sets
 in which it is positive. $p$-values of the pooled excess are Monte-Carlo
 values under the clip-coupled null, all datasets and per dataset, and under
-the subject-clustered null (Sec.~\ref{sec:dependence}); $<$0.001 is the
-smallest value attainable with $5{,}000$ draws.}
+the subject-clustered null (Sec.~\ref{sec:dependence}); $<$0.001 marks values
+below $0.001$ (display convention); the smallest value attainable with
+$5{,}000$ draws is $1/5{,}001\approx0.0002$.}
 \label{tab:estimators}
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccccccccc@{}}
@@ -162,7 +163,7 @@ for sc, lab in (("action3d", "MSR-Action3D (4)"), ("daily", "DailyActivity3D (4)
                 ("utkinect", "UTKinect (4)"), ("all", "all three (12)")):
     body += f"\\quad {lab} & & {f3(pp[sc]['mde_over'])} & {f3(pp[sc]['mde_under'])} & & & &\\\\\n"
 write("tab_power.tex", r"""\begin{table}[t]
-\caption{Minimum detectable calibration error (MDE): the true top-label
+\caption{Minimum detectable calibration error (MDE): the true confidence
 calibration error $\varepsilon$ at which the matched-null test on adaptive ECE
 reaches $80\%$ power, for over- and under-confident miscalibration at
 $\alpha{=}0.05$, at the Holm level $0.05/240$ (over-confident), and for the KS
@@ -352,8 +353,10 @@ for ax, ds in zip(axes, SMALL):
     ax.plot(x, r1, "k.", ms=3, zorder=4, label="1 − class recall")
     ax.plot(x[sig], e[sig] + 0.035, "*", color=PS.PALETTE["vermillion"], ms=6, zorder=5,
             label="above null (Holm)")
-    ax.set_title(LABEL[ds], fontsize=8); ax.set_xlabel("class (sorted by ECE)")
-    ax.set_xticks([]); ax.set_ylim(0, 1)
+    ax.set_title(LABEL[ds], fontsize=8)
+    ax.set_xlabel("class (sorted by ECE); tick: distinct test clips", fontsize=6.5)
+    ax.set_xticks(x); ax.set_xticklabels([q["n_distinct_clips"] for q in c], fontsize=5, rotation=90)
+    ax.tick_params(axis="x", length=1.5, pad=1); ax.set_xlim(-0.7, len(c) - 0.3); ax.set_ylim(0, 1)
 axes[0].set_ylabel("per-class ECE / 1 − recall"); axes[2].legend(fontsize=6, loc="upper right")
 PS.save(fig, str(O / "fig5_perclass")); plt.close(fig)
 
@@ -447,7 +450,8 @@ if (T / "graph_ablation_seed_level.csv").exists():
 Top: excess adaptive ECE and top-1 accuracy per rung, mean over seeds. The fixed variant freezes the graph
 at its initialization ($\mathbf{A}_{\mathrm{L}}=0$, $\alpha=0$); the static variant learns
 $\mathbf{A}_{\mathrm{L}}$ but has no data-dependent term. Bottom: the 2s-AGCN $-$ ST-GCN difference in
-excess adaptive ECE split into three steps; per seed, the difference averaged over the three rungs, then
+excess adaptive ECE split into three sequential steps, in the order shown (an order-dependent
+ablation, not a unique causal decomposition); per seed, the difference averaged over the three rungs, then
 the mean over seeds, its 95\% $t$-interval, the number of positive seeds and the exact two-sided
 sign-flip $p$ (smallest attainable value $0.031$), with the corresponding change in top-1.}
 \label{tab:ablation}

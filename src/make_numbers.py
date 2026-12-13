@@ -550,22 +550,34 @@ approximate.}
 b2 = []
 for m in ["raw"] + ORDER:
     x, k = allm[m], MK[m]
+    wb = float(x['brier']) - float(x['rel']) + float(x['res']) - float(x['unc'])   # within-bin terms
     b2.append(f"{MN[m]} & {float(x['ece']):.3f} & {float(x['cw_ece']):.4f} & {float(x['brier']):.3f} & "
-              f"{float(x['rel']):.3f} & {float(x['res']):.3f} & {float(x['nll']):.3f} & {float(x['top1']):.3f}\\\\")
+              f"{float(x['rel']):.3f} & {float(x['res']):.3f} & {f'{wb:.4f}'.replace('-', '$-$')} & {float(x['nll']):.3f} & {float(x['top1']):.3f}\\\\")
+    mac(f"wb{k}", f"{wb:.4f}")
     for key, nmk in (("ece", "ece"), ("brier", "brier"), ("nll", "nll"), ("top1", "acc"), ("rel", "rel"), ("res", "res")):
         mac(f"{nmk}{k}", f3(float(x[key])))
     mac(f"cw{k}", f"{float(x['cw_ece']):.4f}")
+_wb = lambda x: float(x['brier']) - float(x['rel']) + float(x['res']) - float(x['unc'])
+for m in ORDER:
+    x, k, r0 = allm[m], MK[m], allm['raw']
+    mac(f"dBrierDecomp{k}", f"{float(r0['brier']) - float(x['brier']):.3f}")    # Brier gain (positive = better)
+    mac(f"dRelDecomp{k}", f"{float(r0['rel']) - float(x['rel']):.3f}")          # its reliability part
+    mac(f"dResDecomp{k}", f"{float(x['res']) - float(r0['res']):.3f}")          # its resolution part
+    mac(f"dWBDecomp{k}", f"{_wb(r0) - _wb(x):.4f}")                              # its within-bin part
 (O / "tab_methods_metrics.tex").write_text(r"""\begin{table}[t]
 \caption{Mean scores per method over the cells of Table~\ref{tab:methods}:
-adaptive and classwise ECE \eqref{eq:cwece}, Brier score with its reliability
-(REL, lower is better) and resolution (RES, higher is better) terms
-\eqref{eq:murphy}, NLL and top-1. The binned scores ($\aece$,
-$\ece_{\mathrm{cw}}$, REL) move with each method's floor.}
+adaptive and classwise ECE \eqref{eq:cwece}, Brier score with its complete
+binned decomposition \eqref{eq:murphy}: reliability (REL, lower is better),
+resolution (RES, higher is better) and the within-bin terms (WB), with
+$\mathrm{Brier}=\mathrm{REL}-\mathrm{RES}+\mathrm{UNC}+\mathrm{WB}$ and
+UNC$\,=\,""" + f"{float(allm['raw']['unc']):.3f}" + r"""$ for every method (it depends only on the labels); NLL
+and top-1. The binned scores ($\aece$, $\ece_{\mathrm{cw}}$, REL) move with each
+method's floor.}
 \label{tab:methods_metrics}
-\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}lccccccc@{}}
+\centering\footnotesize\setlength{\tabcolsep}{0.8pt}
+\begin{tabular}{@{}lcccccccc@{}}
 \toprule
-Method & $\aece$ & $\ece_{\mathrm{cw}}$ & Brier & REL & RES & NLL & top-1\\
+Method & $\aece$ & $\ece_{\mathrm{cw}}$ & Brier & REL & RES & WB & NLL & top-1\\
 \midrule
 """ + "\n".join(b2) + r"""
 \bottomrule
